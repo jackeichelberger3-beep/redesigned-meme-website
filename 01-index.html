@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="The index of the archive: what lives here, how a page gets published, and the house rules." />
+<title>Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#F0F6FC; --muted:#8B949E; --line:rgba(255,255,255,.09);
+    --accent:#2D5AFE; --bg:#080910;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:
+      radial-gradient(900px 520px at 8% -12%, rgba(45,90,254,.24), transparent 62%),
+      radial-gradient(760px 440px at 102% 2%, rgba(139,92,246,.18), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Inter Tight",ui-sans-serif,system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 28px 80px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:44px}
+  .mark{display:flex;align-items:center;gap:11px}
+  .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(140deg,#2D5AFE,#8B5CF6);box-shadow:0 0 26px -6px #2D5AFE}
+  .mark span{font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:600}
+  .top code{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+  h1{font-size:clamp(34px,6vw,62px);line-height:1.02;letter-spacing:-.035em;font-weight:500;margin:0}
+  h1 em{font-style:normal;background:linear-gradient(96deg,#7AA2FF,#2D5AFE 45%,#B49BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{margin:24px 0 0;max-width:56ch;font-size:16.5px;line-height:1.62;color:#C9D1D9;font-weight:300}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+  .pill{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:999px;padding:7px 13px}
+  .rule{height:1px;background:var(--line);margin:56px 0 40px}
+  h2{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .card{border:1px solid var(--line);border-radius:16px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .3s}
+  .card:hover{transform:translateY(-3px);border-color:rgba(45,90,254,.45)}
+  .card .n{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--accent)}
+  .card h3{font-size:16px;font-weight:500;letter-spacing:-.01em;margin:14px 0 8px}
+  .card p{font-size:13.5px;line-height:1.6;color:var(--muted);margin:0;font-weight:300}
+  .note{margin-top:44px;border-left:2px solid var(--accent);padding:4px 0 4px 18px}
+  .note p{margin:0;font-size:14px;line-height:1.65;color:#C9D1D9;font-weight:300}
+  .note code{font-family:"JetBrains Mono",monospace;font-size:12px;color:#9FB6FF;background:rgba(45,90,254,.12);padding:2px 6px;border-radius:5px}
+  footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted)}
+  @media (max-width:560px){.wrap{padding:36px 20px 60px}.top{padding-bottom:32px}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="mark"><div class="dot"></div><span>Monolith</span></div>
+      <code>main · static</code>
+    </div>
+
+    <p class="eyebrow">index / personal projects</p>
+    <h1>A shelf for things<br /><em>I made by hand.</em></h1>
+    <p class="lede">
+      Small projects, experiments and long-running ideas — each one a single HTML file,
+      written in code and kept here in the open. No editor, no database, no build step to
+      think about. Pick one from the Files panel and it opens right here.
+    </p>
+    <div class="meta">
+      <span class="pill">3 projects</span>
+      <span class="pill">html only</span>
+      <span class="pill">deploy: github pages</span>
+    </div>
+
+    <div class="rule"></div>
+
+    <h2>In the folder</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="n">02</div>
+        <h3>Design System</h3>
+        <p>The palette, type scale and components every project page borrows from — one page, always current.</p>
+      </div>
+      <div class="card">
+        <div class="n">03</div>
+        <h3>Field Notes</h3>
+        <p>A running log of what changed and why, newest first. The honest version of a changelog.</p>
+      </div>
+      <div class="card">
+        <div class="n">04</div>
+        <h3>Room to grow</h3>
+        <p>This shelf is built to hold more. New projects get a numbered page of their own and a place in the menu.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <p>
+        Each page's title comes from its own <code>&lt;title&gt;</code> tag, so what you
+        write is what the menu shows. Pages are added in code, never through an interface.
+      </p>
+    </div>
+
+    <footer>
+      <span>monolith — personal projects</span>
+      <span>2026</span>
+    </footer>
+  </div>
+</body>
+</html>
