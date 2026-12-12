@@ -1,0 +1,29 @@
+/* ------------------------------------------------------------------
+   Tokens — the whole palette, type and motion live here.
+------------------------------------------------------------------ */
+:root {
+  --bg: #0a0b10;
+  --surface: #161b22;
+  --panel-bg: rgba(13, 16, 23, 0.72);
+  --panel-bg-solid: rgba(13, 16, 23, 0.98);
+
+  --line: rgba(255, 255, 255, 0.06);
+  --line-strong: rgba(255, 255, 255, 0.09);
+
+  --ink: #f0f6fc;
+  --ink-2: #c9d1d9;
+  --muted: #8b949e;
+
+  --accent: #2d5afe;
+  --accent-2: #8b5cf6;
+  --ok: #3ddc97;
+
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --panel-w: 336px;
+  --topbar-h: 56px;
+  --statusbar-h: 36px;
+  --radius: 12px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}

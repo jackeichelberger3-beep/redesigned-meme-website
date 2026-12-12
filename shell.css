@@ -1,0 +1,251 @@
+/* ------------------------------------------------------------------
+   Shell — frame, ambient light, top bar, stage and status bar.
+------------------------------------------------------------------ */
+.shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* ambient light ---------------------------------------------------- */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient .glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(150px);
+}
+
+.ambient .glow--a {
+  top: -12rem;
+  left: 18%;
+  width: 32rem;
+  height: 32rem;
+  background: rgba(45, 90, 254, 0.2);
+}
+
+.ambient .glow--b {
+  bottom: -14rem;
+  right: -6%;
+  width: 35rem;
+  height: 35rem;
+  background: rgba(139, 92, 246, 0.15);
+}
+
+.ambient .grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse at center, black, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, black, transparent 78%);
+}
+
+/* top bar ---------------------------------------------------------- */
+.topbar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--topbar-h);
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(10, 11, 16, 0.8);
+  backdrop-filter: blur(20px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2d5afe, #4c6fff 45%, #8b5cf6);
+  box-shadow: 0 0 28px -8px rgba(45, 90, 254, 0.9);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.brand__name {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.brand__tag {
+  margin-top: 0.15rem;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.pill__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.toggle:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--ink);
+}
+
+body.menu-open .toggle {
+  border-color: rgba(45, 90, 254, 0.5);
+  background: rgba(45, 90, 254, 0.15);
+  color: var(--ink);
+}
+
+.toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* stage ------------------------------------------------------------ */
+.body {
+  position: relative;
+  z-index: 40;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  background: #fff;
+}
+
+/* status bar ------------------------------------------------------- */
+.statusbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--statusbar-h);
+  padding: 0 1rem;
+  border-top: 1px solid var(--line);
+  background: rgba(10, 11, 16, 0.8);
+  backdrop-filter: blur(20px);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.statusbar__path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statusbar__right {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.statusbar__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.statusbar .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
+}
+
+.statusbar__copy {
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.statusbar__copy:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+}
+
+/* small screens ---------------------------------------------------- */
+@media (max-width: 640px) {
+  .brand__tag,
+  .pill,
+  .statusbar__live {
+    display: none;
+  }
+
+  .toggle span {
+    display: none;
+  }
+}
