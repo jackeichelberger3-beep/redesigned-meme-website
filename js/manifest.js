@@ -10,6 +10,5 @@ window.ARCHIVE = window.ARCHIVE || {};
 
 window.ARCHIVE.pages = [
   { file: "01-index.html", title: "Index", note: "Home" },
-  { file: "02-design-system.html", title: "Design System", note: "Reference" },
-  { file: "03-field-notes.html", title: "Field Notes", note: "Log" },
+  { file: "04-file-viewer.html", title: "HTNL File Viewer", note: "System" },
 ];
