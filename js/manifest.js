@@ -10,5 +10,6 @@ window.ARCHIVE = window.ARCHIVE || {};
 
 window.ARCHIVE.pages = [
   { file: "01-index.html", title: "Index", note: "Home" },
-  { file: "04-file-viewer.html", title: "HTNL File Viewer", note: "System" },
+  { file: "04-file-viewer.html", title: "HTML File Viewer", note: "System" },
+  { file: "05-Keyforge-UI.html", title: "Keyforge", note: "Administrative" },
 ];
